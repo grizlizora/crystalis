@@ -1,0 +1,160 @@
+{
+  "config": {
+    "n_hull_oracle": 100,
+    "zero_posthoc_offset": true
+  },
+  "device": "mps",
+  "git_sha": "f7a8529",
+  "metrics": {
+    "carbon_24_blind": {
+      "available": true,
+      "dataset": "Carbon-24 test.csv",
+      "evaluated_rows": 2030,
+      "geom_error_count": 0,
+      "overlap_pass_count": 2030,
+      "overlap_pass_rate": 1.0,
+      "parse_error_count": 0,
+      "parse_rate": 1.0,
+      "parsed_count": 2030,
+      "total_rows": 2030,
+      "volume_pass_count": 2030,
+      "volume_pass_rate": 1.0,
+      "wall_time_s": 5.247,
+      "zero_posthoc_offset": true
+    },
+    "device": "mps",
+    "git_sha": "f7a8529",
+    "perov_5_blind": {
+      "available": true,
+      "dataset": "Perov-5 test.csv",
+      "evaluated_rows": 3785,
+      "geom_error_count": 0,
+      "overlap_pass_count": 3785,
+      "overlap_pass_rate": 1.0,
+      "parse_error_count": 0,
+      "parse_rate": 1.0,
+      "parsed_count": 3785,
+      "total_rows": 3785,
+      "volume_pass_count": 3785,
+      "volume_pass_rate": 1.0,
+      "wall_time_s": 1.7672,
+      "zero_posthoc_offset": true
+    },
+    "pymatgen_ewald_parity": {
+      "available": true,
+      "max_abs_diff_ev_per_atom": 7.02910574190696e-08,
+      "n_checked": 5,
+      "oracle": "pymatgen.analysis.ewald.EwaldSummation",
+      "passed": true,
+      "prototypes": [
+        {
+          "abs_diff_ev_per_atom": 7.02910574190696e-08,
+          "crystalis_ev_per_atom": -4.46175713,
+          "formula": "NaCl",
+          "pymatgen_ev_per_atom": -4.4617572
+        },
+        {
+          "abs_diff_ev_per_atom": 1.6190298879337206e-08,
+          "crystalis_ev_per_atom": -23.89773088,
+          "formula": "MgO",
+          "pymatgen_ev_per_atom": -23.89773086
+        },
+        {
+          "abs_diff_ev_per_atom": 8.393729267197614e-09,
+          "crystalis_ev_per_atom": -3.55426682,
+          "formula": "CsCl",
+          "pymatgen_ev_per_atom": -3.55426681
+        },
+        {
+          "abs_diff_ev_per_atom": 4.233751127458163e-09,
+          "crystalis_ev_per_atom": -6.24889759,
+          "formula": "LiF",
+          "pymatgen_ev_per_atom": -6.24889759
+        },
+        {
+          "abs_diff_ev_per_atom": 1.9822078201059412e-08,
+          "crystalis_ev_per_atom": -20.14153995,
+          "formula": "ZnS",
+          "pymatgen_ev_per_atom": -20.14153993
+        }
+      ]
+    },
+    "pymatgen_hull_parity": {
+      "available": true,
+      "max_abs_diff_ev": 2.6645352591003757e-15,
+      "mean_abs_diff_ev": 7.140121827120537e-17,
+      "n_checked": 100,
+      "oracle": "pymatgen.analysis.phase_diagram.PhaseDiagram",
+      "passed": true,
+      "tolerance_ev": 1e-06
+    },
+    "seed": 42,
+    "spglib_symmetry_parity": {
+      "available": true,
+      "n_systems": 7,
+      "nontrivial_symmetry_systems": 6,
+      "oracle": "spglib.get_symmetry_dataset",
+      "records": [
+        {
+          "generated_space_group": "Pm-3m",
+          "n_symmetry_ops": 48,
+          "requested_system": "cubic",
+          "spglib_number": 221,
+          "spglib_symbol": "Pm-3m"
+        },
+        {
+          "generated_space_group": "P4/mmm",
+          "n_symmetry_ops": 32,
+          "requested_system": "tetragonal",
+          "spglib_number": 123,
+          "spglib_symbol": "P4/mmm"
+        },
+        {
+          "generated_space_group": "Pmmm",
+          "n_symmetry_ops": 32,
+          "requested_system": "orthorhombic",
+          "spglib_number": 47,
+          "spglib_symbol": "Pmmm"
+        },
+        {
+          "generated_space_group": "P6/mmm",
+          "n_symmetry_ops": 24,
+          "requested_system": "hexagonal",
+          "spglib_number": 187,
+          "spglib_symbol": "P-6m2"
+        },
+        {
+          "generated_space_group": "P3",
+          "n_symmetry_ops": 24,
+          "requested_system": "trigonal",
+          "spglib_number": 191,
+          "spglib_symbol": "P6/mmm"
+        },
+        {
+          "generated_space_group": "P2/m",
+          "n_symmetry_ops": 8,
+          "requested_system": "monoclinic",
+          "spglib_number": 12,
+          "spglib_symbol": "C2/m"
+        },
+        {
+          "generated_space_group": "P1",
+          "n_symmetry_ops": 1,
+          "requested_system": "triclinic",
+          "spglib_number": 1,
+          "spglib_symbol": "P1"
+        }
+      ]
+    },
+    "wall_time_s": 11.74,
+    "wbm_imbalanced_slice": {
+      "available": false,
+      "wbm_status": "not_downloaded",
+      "zero_posthoc_offset": true
+    },
+    "zero_posthoc_offset": true
+  },
+  "run_id": "external-proof-42",
+  "seed": 42,
+  "wall_time_s": 11.74
+}

@@ -1,0 +1,20 @@
+{
+  "name": "crystalis-gateway",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Headless MCP, OPTIMADE v1.1 REST, and CLI gateway for CRYSTALIS.",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test test/*.test.ts",
+    "cli": "node --experimental-strip-types src/cli.ts",
+    "mcp": "node --experimental-strip-types src/mcp-server.ts",
+    "serve": "node --experimental-strip-types src/optimade-rest.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1"
+  }
+}

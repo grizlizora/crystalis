@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+title: "CRYSTALIS: Deterministic Crystal Inverse-Design Synthesis & Stability Engine"
+message: "If you use CRYSTALIS in your research or screening pipeline, please cite this software."
+type: software
+version: "0.1.0"
+date-released: "2026-12-21"
+license: MIT
+repository-code: "https://github.com/grizlizora/crystalis"
+url: "https://github.com/grizlizora/crystalis"
+authors:
+  - family-names: "Vaida"
+    given-names: "Roman"
+abstract: >-
+  CRYSTALIS is an open-source (MIT) deterministic pre-DFT crystal inverse-design,
+  compositional convex-hull stability (E_hull), Mott/ZSA regime classification, and
+  LLM-free synthesis planning engine built with a Rust/PyO3 mathematical kernel,
+  Python physics core, and TypeScript OPTIMADE v1.1 / MCP gateway.
+keywords:
+  - materials-science
+  - inverse-design
+  - crystal-structure
+  - convex-hull
+  - computational-chemistry
+  - optimade
+  - mcp-server
+  - rust
+  - pyo3
+  - pymatgen
+  - mace
+  - pourbaix

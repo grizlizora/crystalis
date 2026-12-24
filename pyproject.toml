@@ -1,0 +1,61 @@
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "crystalis"
+version = "0.1.0"
+description = "CRYSTALIS: Hybrid Mathematical Engine for Inverse Crystal Design & Stability"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "torch>=2.2",
+]
+
+[project.optional-dependencies]
+mlip = ["ase>=3.23", "pymatgen>=2024.1", "spglib>=2.3"]
+dev = [
+    "maturin>=1.7",
+    "pytest>=8.0",
+    "hypothesis>=6.100",
+    "sympy>=1.13",
+    "ruff>=0.6",
+    "mypy>=1.11",
+]
+
+[project.scripts]
+crystalis = "crystalis.cli:main"
+
+[tool.maturin]
+manifest-path = "rust_core/Cargo.toml"
+python-source = "python"
+module-name = "crystalis._rust_core"
+features = ["extension-module"]
+include = ["python/crystalis/data/*.json"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["crystalis"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_ignores = true
+mypy_path = "python"
+
+[[tool.mypy.overrides]]
+module = ["crystalis._rust_core", "scipy.*", "ase.*", "pymatgen.*", "spglib.*", "sympy.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

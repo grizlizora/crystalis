@@ -1,0 +1,45 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "CRYSTALIS",
+  "description": "Deterministic pre-DFT crystal inverse-design, compositional convex-hull stability (E_hull), Mott/ZSA classification, and LLM-free synthesis planning engine (Rust/PyO3 + Python + TypeScript OPTIMADE v1.1 / MCP gateway).",
+  "version": "0.1.0",
+  "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/grizlizora/crystalis",
+  "issueTracker": "https://github.com/grizlizora/crystalis/issues",
+  "programmingLanguage": [
+    "Rust",
+    "Python",
+    "TypeScript"
+  ],
+  "operatingSystem": [
+    "macOS",
+    "Linux",
+    "Windows"
+  ],
+  "applicationCategory": "Computational Chemistry / Materials Science",
+  "runtimePlatform": [
+    "Python >= 3.11",
+    "Rust 2021",
+    "Node.js >= 22"
+  ],
+  "keywords": [
+    "materials science",
+    "crystal inverse design",
+    "energy above hull",
+    "convex hull stability",
+    "Ewald summation",
+    "Mott insulator",
+    "Pourbaix diagram",
+    "OPTIMADE v1.1",
+    "Model Context Protocol"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Roman",
+      "familyName": "Vaida"
+    }
+  ],
+  "datePublished": "2026-12-21"
+}

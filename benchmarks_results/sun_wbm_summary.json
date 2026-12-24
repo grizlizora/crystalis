@@ -1,0 +1,76 @@
+{
+  "config": {
+    "n_per_system": 3,
+    "wbm_limit": 500,
+    "zero_posthoc_offset": true
+  },
+  "device": "mps",
+  "git_sha": "71f7ba8",
+  "metrics": {
+    "device": "mps",
+    "generator_sun_audit": {
+      "available": true,
+      "compositional_validity_rate": 1.0,
+      "mean_e_hull_ev": 0.05789114196284289,
+      "mlip_backend": "mace_mp_0_small",
+      "n_generated": 21,
+      "novel_count": 13,
+      "novel_rate": 0.6190476190476191,
+      "stable_005_count": 13,
+      "stable_010_count": 16,
+      "structural_validity_rate": 1.0,
+      "sun_005_count": 9,
+      "sun_005_rate": 0.42857142857142855,
+      "sun_010_count": 10,
+      "sun_010_rate": 0.47619047619047616,
+      "symmetry_nontrivial_post": 18,
+      "symmetry_nontrivial_pre": 18,
+      "unique_count": 18,
+      "unique_rate": 0.8571428571428571,
+      "wall_time_s": 42.0097,
+      "zero_posthoc_offset": true
+    },
+    "git_sha": "71f7ba8",
+    "seed": 42,
+    "wall_time_s": 46.0942,
+    "wbm_imbalanced_slice": {
+      "available": true,
+      "exact_lp_rate": 0.928,
+      "fallback_rate": 0.0,
+      "metrics": {
+        "daf": 2.553763440860215,
+        "f1": 0.5714285714285714,
+        "mae_ev": 0.03519305553426297,
+        "precision": 0.40860215053763443,
+        "prevalence": 0.16,
+        "recall": 0.95,
+        "rmse_ev": 0.08105509935438927
+      },
+      "mode_counts": {
+        "charge_class_fallback": 0,
+        "chem_pot_virtual_hull": 36,
+        "exact_convex_lp": 464
+      },
+      "n_evaluated": 500,
+      "screened_metrics": {
+        "daf": 2.553763440860215,
+        "f1": 0.5714285714285714,
+        "mae_ev": 0.03519305553426297,
+        "precision": 0.40860215053763443,
+        "prevalence": 0.16,
+        "recall": 0.95,
+        "rmse_ev": 0.08105509935438927
+      },
+      "stability_thresh_ev": 0.0,
+      "validity_rate": 1.0,
+      "virtual_hull_rate": 0.072,
+      "wall_time_s": 3.8959,
+      "wbm_status": "evaluated",
+      "zero_posthoc_offset": true
+    },
+    "zero_posthoc_offset": true
+  },
+  "run_id": "sun-wbm-42",
+  "seed": 42,
+  "wall_time_s": 46.0942
+}

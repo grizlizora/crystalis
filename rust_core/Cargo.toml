@@ -1,0 +1,21 @@
+[package]
+name = "crystalis_rust_core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Deterministic zero-GC CPU mathematical kernel for CRYSTALIS"
+
+[lib]
+name = "_rust_core"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+python = ["dep:pyo3"]
+extension-module = ["python", "pyo3/extension-module"]
+
+[dependencies]
+pyo3 = { version = "0.23", optional = true }
+
+[dev-dependencies]
+proptest = "1.5"

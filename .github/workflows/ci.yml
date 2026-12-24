@@ -1,0 +1,129 @@
+name: CRYSTALIS CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cross-os:
+    name: Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup uv (Python package manager)
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Setup Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Create Python 3.12 venv & install dependencies
+        shell: bash
+        run: |
+          uv venv --python 3.12 .venv
+          if [ "${{ runner.os }}" = "Linux" ]; then
+            uv pip install --python .venv --index-url https://download.pytorch.org/whl/cpu torch
+          fi
+          uv pip install --python .venv "maturin>=1.7,<2.0" "numpy>=1.26" "scipy>=1.11" "torch>=2.2" "pytest>=8.0" "hypothesis>=6.100" "sympy>=1.13" "ruff>=0.6" "mypy>=1.11"
+          .venv/bin/maturin develop --manifest-path rust_core/Cargo.toml 2>/dev/null || .venv/Scripts/maturin.exe develop --manifest-path rust_core/Cargo.toml
+          uv pip install --python .venv --no-build-isolation --no-deps -e .
+
+      - name: Install TypeScript gateway dependencies
+        shell: bash
+        run: npm --prefix gateway-ts ci
+
+      - name: Run Rust unit & integration tests
+        shell: bash
+        run: cargo test --manifest-path rust_core/Cargo.toml
+
+      - name: Run Python tests, Ruff & strict Mypy
+        shell: bash
+        run: |
+          if [ -d ".venv/Scripts" ]; then
+            VENV_BIN=".venv/Scripts"
+          else
+            VENV_BIN=".venv/bin"
+          fi
+          "$VENV_BIN/pytest" -q
+          "$VENV_BIN/ruff" check python tests
+          "$VENV_BIN/mypy" python/crystalis tests
+
+      - name: Run TS Gateway tests & live multi-CIF pipes
+        shell: bash
+        run: |
+          if [ -d ".venv/Scripts" ]; then
+            VENV_BIN="$PWD/.venv/Scripts"
+            export CRYSTALIS_PYTHON="$VENV_BIN/python.exe"
+          else
+            VENV_BIN="$PWD/.venv/bin"
+            export CRYSTALIS_PYTHON="$VENV_BIN/python"
+          fi
+          npm --prefix gateway-ts test
+          "$VENV_BIN/crystalis" status | head -n 10
+          "$VENV_BIN/crystalis" design --system hexagonal --n 2 --seed 42 --cif \
+            | "$VENV_BIN/crystalis" evaluate --seed 42 \
+            | "$CRYSTALIS_PYTHON" -c "import json,sys; d=json.load(sys.stdin); assert len(d['verdicts'])==2 and all(v['clean_passed'] for v in d['verdicts']), d; print('PY_N2_PIPE_OK')"
+          node --experimental-strip-types gateway-ts/src/cli.ts design --system hexagonal --n 2 --seed 42 --cif \
+            | node --experimental-strip-types gateway-ts/src/cli.ts evaluate --seed 42 \
+            | "$CRYSTALIS_PYTHON" -c "import json,sys; d=json.load(sys.stdin); assert len(d['verdicts'])==2 and all(v['clean_passed'] for v in d['verdicts']), d; print('TS_N2_PIPE_OK')"
+
+  rust-deny:
+    name: Rust License & Source Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Rust licenses, bans & sources
+        uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check licenses bans sources
+          manifest-path: rust_core/Cargo.toml
+
+  oci-podman:
+    name: Daemonless OCI Build (Podman Containerfile)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Podman availability (0% Docker daemon)
+        shell: bash
+        run: |
+          if ! command -v podman >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y --no-install-recommends podman
+          fi
+          podman --version
+
+      - name: Build rootless OCI image from Containerfile
+        shell: bash
+        run: podman build -f Containerfile -t crystalis:ci .
+
+      - name: Smoke-test Node 24, Python 3.12 & non-root USER inside image
+        shell: bash
+        run: |
+          podman run --rm --entrypoint /bin/sh crystalis:ci -c \
+            'test "$(id -u)" = "10001" && node --version && python3 -c "import crystalis; print(\"OCI_IMPORT_OK\")"'

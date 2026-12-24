@@ -1,0 +1,37 @@
+# CRYSTALIS
+
+> CRYSTALIS is an open-source (MIT) deterministic pre-DFT crystal inverse-design, compositional convex-hull stability (`E_hull`), Mott/ZSA regime classification, and LLM-free synthesis planning engine built with a Rust/PyO3 math kernel, Python physics core, and TypeScript OPTIMADE v1.1 / MCP gateway. It runs offline on CPU (macOS, Linux, Windows) with zero GPU requirement and zero data leakage.
+
+## Key Verified Metrics (CPU, Zero-Leakage)
+
+- **MP-20 DFT Screening (`27,136` train -> `9,046` blind test):** `36,182/36,182` CIFs parsed with `0` errors; `MAE = 8.17 meV/atom`, `RMSE = 31.92 meV/atom`, `F1 = 0.9617` (`0.05 eV/atom`), `0` false rejections on real covalent/azide crystals (`Cordero-2008` pairwise clash floor).
+- **Imbalanced WBM Stability Screening (`N = 500`, `16%` prevalence):** `MAE = 35.19 meV/atom`, `F1 = 0.5714`, `DAF = 2.5538`, `recall = 0.95`.
+- **Blind Structural Validity:** `Perov-5` `3,785/3,785` (`100%`), `Carbon-24` `2,030/2,030` (`100%`).
+- **Live Generator S.U.N. (`MACE-MP-0-small` + `pymatgen StructureMatcher`):** `42.86%` S.U.N. (`9/21`), `47.62%` M.S.U.N. (`10/21`), `mean E_hull = 0.0579 eV/atom`, `100%` structural and compositional validity.
+- **Standalone CPU Energy Surrogate (`HBOM-Miedema-Tropical-Wolf-Cl3` + Thole/TT6/Chirality, `84` invariants):** **`123.8 meV/atom`** blind `MP-20 test` MAE (`N = 600`, `-41.6%` vs `211.8 meV/atom` `FS-BO-SQE-Cl3`, `zero_posthoc_offset = true`; fast CPU prescreening, not a replacement for `MACE-MP-0`/`VASP` sub-30 meV polymorphism).
+- **Blind Mott / ZSA Band-Gap Proxy (`N = 800`):** open-shell $3d/4f/5f$ `MAE = 0.8792 eV` (down from `1.5624 eV`), metal/insulator accuracy `78.37%`, `-313` false abstentions on `MP-20 test`.
+- **Independent Oracle Parity:** `pymatgen.PhaseDiagram` agreement `2.66e-15 eV/atom`, `pymatgen.EwaldSummation` agreement `7.03e-08 eV/atom`, `spglib` space-group agreement `6/6`.
+- **Reliability-Weighted Blind Score (`SHA-256` signed checkpoint):** `W-MAE = 21.07 meV/atom`, `W-F1 = 0.7754`, `W-DAF = 1.7819`, `W-Validity = 1.0000`, `zero_posthoc_offset = true`.
+- **Online Adaptation & Governors:** `C^1` multi-prototype `ImmuneRegimeGateNP` + FP64 Tikhonov full-rank rescue for `NullspaceProjectedAdapter` (`0.00e+00` anchor drift on full-rank `84D` HBOM anchors), 4-guard median Residual-SVD, and Sheaf 50/50 split-rejection quorum.
+
+## Documentation
+
+- [README.md](README.md): Overview, 30-second quickstart, architecture, I/O format matrix, and verified benchmark summary.
+- [VERIFY.md](VERIFY.md): Single-command reproducible CPU verification across Rust, Python, TypeScript, and rootless OCI.
+- [docs/BENCHMARKS.md](docs/BENCHMARKS.md): Full zero-leakage MP-20, WBM, Perov-5, Carbon-24, MACE-MP-0, and calibration A/B protocols and commands.
+- [docs/INTEGRATION.md](docs/INTEGRATION.md): Integration guides for ASE, pymatgen, MACE, MatterSim, OPTIMADE v1.1 REST API, and MCP AI-agent tools.
+- [docs/FAQ.md](docs/FAQ.md): Frequently asked questions on pre-DFT screening, comparisons with MatterGen/GNoME/pymatgen, synthesis planning, and hardware boundaries.
+
+## Machine-Readable Artifacts & Metadata
+
+- [benchmarks_results/mp20_eval_summary.json](benchmarks_results/mp20_eval_summary.json): Full MP-20 (`36,182` CIFs) + MACE-MP-0-small evaluation JSON.
+- [benchmarks_results/sun_wbm_summary.json](benchmarks_results/sun_wbm_summary.json): Live MACE-MP-0-small S.U.N. and imbalanced WBM summary JSON.
+- [benchmarks_results/calibration_ab_summary.json](benchmarks_results/calibration_ab_summary.json): Blind reliability-weighted A/B calibration and Mott ZSA summary JSON.
+- [benchmarks_results/external_proof_summary.json](benchmarks_results/external_proof_summary.json): Independent `pymatgen`, `spglib`, `SymPy`, `Perov-5`, and `Carbon-24` proof JSON.
+- [CITATION.cff](CITATION.cff): Citation File Format v1.2.0 metadata.
+- [codemeta.json](codemeta.json): Schema.org `SoftwareSourceCode` JSON-LD metadata.
+
+## Honest Scope Boundaries
+
+- CRYSTALIS does **not** ship billion-parameter diffusion weights (pair with `MatterGen`, `DiffCSP++`, or `Chemeleon2` for foundation-model proposals) and does **not** replace final Kohn–Sham DFT (`VASP`/`Quantum ESPRESSO`) for sub-meV polymorphism.
+- Strongly correlated $3d/4f/5f$ Mott regimes and missing aqueous ion chemistries trigger explicit `abstain: true` flags rather than returning overconfident predictions.
